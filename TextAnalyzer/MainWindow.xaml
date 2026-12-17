@@ -1,0 +1,74 @@
+﻿<Window x:Class="TextAnalyzer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Текстовый анализатор" Height="680" Width="980"
+        WindowStartupLocation="CenterScreen"
+        Background="#1D1128">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="ТЕКСТОВЫЙ АНАЛИЗАТОР"
+                   Foreground="#FF99C8" FontSize="26" FontWeight="Black"
+                   Margin="0,0,0,12"/>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,12">
+            <Button Content="Открыть файл (.txt)" Width="170" Height="36" Margin="0,0,10,0"
+                    Background="#4A2C63" Foreground="#FFF0F5" BorderBrush="#9D6FB5"
+                    FontSize="14" FontWeight="SemiBold" Click="BtnOpenFile_Click"/>
+
+            <Button Content="Анализировать" Width="160" Height="36" Margin="0,0,10,0"
+                    Background="#D16BA5" Foreground="White" BorderThickness="0"
+                    FontSize="14" FontWeight="Bold" Click="BtnAnalyze_Click"/>
+
+            <Button Content="Сохранить статистику" Width="185" Height="36" Margin="0,0,10,0"
+                    Background="#B565A7" Foreground="White" BorderThickness="0"
+                    FontSize="14" FontWeight="SemiBold" Click="BtnSaveStats_Click"/>
+
+            <Button Content="Очистить" Width="110" Height="36"
+                    Background="#3D2452" Foreground="#F2D7EE" BorderBrush="#9D6FB5"
+                    FontSize="14" Click="BtnClear_Click"/>
+        </StackPanel>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.15*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <DockPanel Grid.Column="0">
+                <TextBlock DockPanel.Dock="Top" Text="Введите текст или загрузите файл:"
+                           Foreground="#E8CEF0" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                <Border Background="#2A183B" BorderBrush="#9D6FB5" BorderThickness="1" CornerRadius="6">
+                    <TextBox x:Name="InputTextBox"
+                             Background="Transparent" Foreground="#FFF0F5"
+                             CaretBrush="#FF99C8" BorderThickness="0"
+                             Padding="10" FontSize="14"
+                             AcceptsReturn="True" TextWrapping="Wrap"
+                             VerticalScrollBarVisibility="Auto"/>
+                </Border>
+            </DockPanel>
+
+            <DockPanel Grid.Column="2">
+                <TextBlock DockPanel.Dock="Top" Text="Результат анализа:"
+                           Foreground="#E8CEF0" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                <Border Background="#2A183B" BorderBrush="#9D6FB5" BorderThickness="1" CornerRadius="6">
+                    <TextBox x:Name="ResultTextBox"
+                             Background="Transparent" Foreground="#F7D6E0"
+                             BorderThickness="0" Padding="10"
+                             FontSize="13.5" FontFamily="Consolas"
+                             IsReadOnly="True" TextWrapping="Wrap"
+                             VerticalScrollBarVisibility="Auto"/>
+                </Border>
+            </DockPanel>
+        </Grid>
+
+        <TextBlock Grid.Row="3" x:Name="StatusText" Text="Готово к работе"
+                   Foreground="#C8A2C8" FontSize="13" Margin="0,10,0,0"/>
+    </Grid>
+</Window>
